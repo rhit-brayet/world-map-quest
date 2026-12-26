@@ -60,7 +60,7 @@ function current(){if(mode==='review')return reviewRoster;if(practiceScope==='al
 function activeCountries(){return new Set([...current(),...(q?[q.name]:[]),...queue.map(item=>item.name)])}
 // Fit the European pieces of every country in the group. Overseas territories
 // remain drawn on the world map, but do not pull a European lesson off-screen.
-function mainPolygons(n){const g=MAP_DATA[n],polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;const nearby=polys.filter(p=>p[0].every(c=>c[0]>=-30&&c[0]<=60&&c[1]>=-60&&c[1]<=75));return nearby.length?nearby:polys}
+function mainPolygons(n){const g=MAP_DATA[n],polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;const nearby=polys.filter(p=>p[0].every(c=>c[0]>=-30&&c[0]<=60&&c[1]>=0&&c[1]<=75));return nearby.length?nearby:polys}
 function groupBounds(i,extra=[]){const points=[...new Set([...GROUPS[i].countries,...extra])].flatMap(n=>mainPolygons(n).flatMap(p=>p[0].map(project)));const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}
 function fitGroup(extra=[]){const [left,top,right,bottom]=groupBounds(groupIndex,[...current(),...extra]);const ratio=($('map').clientWidth||800)/($('map').clientHeight||560);const width=Math.max((right-left)*1.2,(bottom-top)*1.2*ratio);const height=width/ratio;view=[(left+right-width)/2,(top+bottom-height)/2,width,height];setView()}
 function refreshStartButton(){$('start').textContent=preferredMode==='find'?'Start a locating round':preferredMode==='name'?'Start a naming round':'Start a mixed round'}
