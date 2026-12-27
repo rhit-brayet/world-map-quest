@@ -14,6 +14,10 @@ Introduce countries five at a time. Most chapters grow from 5 to 10 to 15 countr
 
 Each country tracks naming and locating independently. Three first-try successes in different rounds per skill earn mastery. An incorrect answer schedules one in-round retry after up to two other questions; retries teach without awarding mastery. Incorrect answers display red feedback. Locating corrections appear gold; successful answers turn green. A subsequent screen click advances after a correct locating answer, while misses require the Next country button. Active countries stay light green, mastered countries dark green, and surrounding countries gray.
 
+### Completing the world
+
+Mastering the final country in both skills opens a congratulations dialog with a world-mastery badge and brief confetti. Motion respects the browser's reduced-motion preference, and no audio plays. Completion is acknowledged once per roster size, saved locally and in portable save codes. Older fully completed saves celebrate once when loaded. Keep exploring closes the dialog; Review my mastered countries starts the chosen review length. A permanent replay button appears after full mastery. Resetting progress resets the celebration acknowledgment.
+
 ### Country roster
 
 | Chapter | Group | Countries |
